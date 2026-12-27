@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>دوستت دارم ❤</title>
+<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Vazirmatn:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+body{font-family:Vazirmatn,Tahoma,sans-serif;background:#f6ede0;color:#4a1a1f;text-align:center;overflow-x:hidden;min-height:100vh}
+#intro{position:fixed;inset:0;background:radial-gradient(circle,#8e1220,#3d060d);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px;z-index:5;transition:opacity 1s .9s,visibility 0s 1.9s}
+#cake{position:relative;width:300px;height:150px;border:0;background:none;cursor:pointer}
+#cake b{position:absolute;top:10px;font:400 130px/1 serif;color:#ff4d63;transition:all 1.3s ease-in;animation:beat 1.3s infinite}
+#l{left:10px}#r{right:10px;color:#ffb3bd!important}
+.open #l{left:105px;transform:scale(1.5)}.open #r{right:105px;transform:scale(1.5)}
+.open#intro{opacity:0;visibility:hidden;transition:opacity 1s 1.5s,visibility 0s 2.5s}
+@keyframes beat{15%{scale:1.12}30%{scale:1}}
+#intro p{color:#ffe9d0;font-size:1.05rem}
+main{max-width:520px;margin:auto;padding:16px 16px calc(80px + env(safe-area-inset-bottom))}
+img{width:100%;border-radius:200px 200px 16px 16px;box-shadow:0 12px 30px #5a0a1433}
+h1{font:400 2.6rem Lalezar,Tahoma;color:#a3101f;margin:24px 0 8px}
+#text{font-size:1.1rem;line-height:2.3;white-space:pre-line;min-height:12em}
+#end{font:400 2rem/1.8 Lalezar,Tahoma;color:#a3101f;opacity:0;transition:opacity 1.5s}
+#end.show{opacity:1}
+#snd{position:fixed;left:14px;bottom:calc(14px + env(safe-area-inset-bottom));width:52px;height:52px;border-radius:50%;border:0;background:#a3101f;color:#fff;font-size:22px}
+.petal{position:fixed;top:-30px;width:16px;height:20px;background:#b5172a;border-radius:80% 10% 80% 30%;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translate(60px,110vh) rotate(540deg)}}
+</style>
+</head>
+<body>
+<div id="intro">
+  <button id="cake" aria-label="رساندن دو قلب به هم"><b id="l">♥</b><b id="r">♥</b></button>
+  <p>قلب‌ها را به هم برسان 💞</p>
+</div>
+<main>
+  <img src="photo.jpg" alt="قلب و گل‌های قرمز">
+  <h1 style="font-size:1.8rem">«فقط خواستم یادت بیاورم که چقدر دوستت دارم...»</h1>
+  <div id="text"></div>
+  <div id="end">❤️ دوستت دارم و برایت زیباترین‌های زندگی را آرزو می‌کنم ❤️</div>
+</main>
+<button id="snd" aria-label="پخش یا توقف آهنگ">♫</button>
+<audio id="music" src="music.mp3" loop preload="auto"></audio>
+<script>
+const msg = `گاهی بعضی آدم‌ها آن‌قدر برایمان عزیز و ارزشمند هستند که هیچ کلمه‌ای نمی‌تواند تمام احساسی را که در قلبمان داریم بیان کند. تو یکی از زیباترین اتفاق‌های زندگی منی؛ حضورت به روزهایم رنگ می‌دهد، لبخندت دلم را گرم می‌کند و بودنت دنیا را برایم قشنگ‌تر می‌سازد. از صمیم قلب آرزو می‌کنم همیشه دلت آرام، لبخندت ماندگار و مسیر زندگی‌ات پر از اتفاق‌های شیرین و لحظه‌های دوست‌داشتنی باشد.
+امیدوارم سهمت از دنیا، عشق، سلامتی، آرامش و خوشبختی بی‌پایان باشد. فقط می‌خواهم بدانی که بودنت برای من یک نعمت بزرگ است و از اینکه در این دنیا تو را دارم، خوشحالم.`;
+const $ = id => document.getElementById(id);
+function petal(){
+  const p = document.createElement('i');
+  p.className = 'petal';
+  p.style.left = Math.random()*100+'vw';
+  p.style.animationDuration = 5+Math.random()*4+'s';
+  document.body.append(p);
+  setTimeout(()=>p.remove(), 9000);
+}
+function type(i){
+  $('text').textContent = msg.slice(0,i);
+  if(i < msg.length) setTimeout(()=>type(i+1), 55);
+  else $('end').classList.add('show');
+}
+$('cake').onclick = () => {
+  $('cake').onclick = null;
+  $('intro').classList.add('open');
+  $('music').play().catch(()=>{});
+  setTimeout(()=>{ type(1); setInterval(petal, 450); }, 2400);
+};
+$('snd').onclick = () => $('music').paused ? $('music').play() : $('music').pause();
+</script>
+</body>
+</html>
